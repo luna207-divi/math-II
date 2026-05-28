@@ -18,46 +18,69 @@
             <p class="subtitle">Using Applied Mathematics-II Concepts</p>
         </header>
         
-        <main>
-            <!-- Inputs Sidebar -->
-            <aside class="sidebar section-panel">
-                <h2>⚙️ Simulation Parameters</h2>
+        <main class="main-layout">
+            <!-- Top Dashboard: Parameters & Charts Side-by-Side -->
+            <div class="dashboard-top">
+                <!-- Inputs Sidebar -->
+                <aside class="sidebar section-panel">
+                    <h2>⚙️ Simulation Parameters</h2>
+                    
+                    <div class="input-group">
+                        <label for="p0">Initial Infected Population (P₀)</label>
+                        <input type="number" id="p0" value="100" min="1" step="10">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="k">Growth Rate Constant (k)</label>
+                        <div class="slider-container">
+                            <input type="range" id="k" value="0.20" min="0.01" max="0.50" step="0.01">
+                            <span id="k-val">0.20</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="t">Number of Days (t)</label>
+                        <div class="slider-container">
+                            <input type="range" id="t" value="10" min="5" max="50" step="1">
+                            <span id="t-val">10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="h">Step Size for Numerical Method (h)</label>
+                        <div class="slider-container">
+                            <input type="range" id="h" value="1.0" min="0.1" max="5.0" step="0.1">
+                            <span id="h-val">1.0</span>
+                        </div>
+                    </div>
+                    
+                    <button id="run-btn">Run Simulation</button>
+                </aside>
                 
-                <div class="input-group">
-                    <label for="p0">Initial Infected Population (P₀)</label>
-                    <input type="number" id="p0" value="100" min="1" step="10">
-                </div>
-                
-                <div class="input-group">
-                    <label for="k">Growth Rate Constant (k)</label>
-                    <div class="slider-container">
-                        <input type="range" id="k" value="0.20" min="0.01" max="0.50" step="0.01">
-                        <span id="k-val">0.20</span>
+                <!-- Both Charts Side-by-Side -->
+                <div class="charts-container">
+                    <!-- Chart 1: Exact vs Numerical -->
+                    <div class="chart-panel section-panel">
+                        <h2>📈 1. Epidemic Growth Curve</h2>
+                        <p class="chart-subtitle">Comparing exact analytical solution with Euler's numerical approximation.</p>
+                        <div class="chart-wrapper">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Error Analysis Graph -->
+                    <div class="chart-panel section-panel">
+                        <h2>📉 2. Error Analysis Graph</h2>
+                        <p class="chart-subtitle">Percentage Error of Numerical Method vs Time.</p>
+                        <div class="chart-wrapper">
+                            <canvas id="errorChart"></canvas>
+                        </div>
                     </div>
                 </div>
-                
-                <div class="input-group">
-                    <label for="t">Number of Days (t)</label>
-                    <div class="slider-container">
-                        <input type="range" id="t" value="10" min="5" max="50" step="1">
-                        <span id="t-val">10</span>
-                    </div>
-                </div>
-                
-                <div class="input-group">
-                    <label for="h">Step Size for Numerical Method (h)</label>
-                    <div class="slider-container">
-                        <input type="range" id="h" value="1.0" min="0.1" max="5.0" step="0.1">
-                        <span id="h-val">1.0</span>
-                    </div>
-                </div>
-                
-                <button id="run-btn">Run Simulation</button>
-            </aside>
+            </div>
             
-            <!-- Output Content -->
-            <section class="content">
-                
+            <!-- Bottom Details Content -->
+            <div class="dashboard-bottom">
                 <!-- Educational Theory Cards -->
                 <div class="theory-grid">
                     <div class="theory-card">
@@ -107,22 +130,6 @@
                             </tr>
                         </tbody>
                     </table>
-                </div>
-                
-                <div class="charts-wrapper">
-                    <!-- Chart 1: Exact vs Numerical -->
-                    <div class="chart-container section-panel">
-                        <h2>📈 1. Epidemic Growth Curve</h2>
-                        <p class="chart-subtitle">Comparing exact analytical solution with Euler's numerical approximation.</p>
-                        <canvas id="growthChart"></canvas>
-                    </div>
-
-                    <!-- Chart 2: Error Analysis Graph -->
-                    <div class="chart-container section-panel">
-                        <h2>📉 2. Error Analysis Graph</h2>
-                        <p class="chart-subtitle">Percentage Error of Numerical Method vs Time.</p>
-                        <canvas id="errorChart"></canvas>
-                    </div>
                 </div>
                 
                 <!-- Main Data Table -->
@@ -201,8 +208,7 @@
                         <!-- Populated dynamically -->
                     </ul>
                 </div>
-                
-            </section>
+            </div>
         </main>
     </div>
 

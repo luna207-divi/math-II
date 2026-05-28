@@ -304,6 +304,7 @@ function renderGrowthChart(t_smooth, P_smooth, t_euler, P_euler, P_actual) {
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             scales: {
                 x: {
                     type: 'linear',
@@ -340,6 +341,7 @@ function renderErrorChart(t_euler, errors) {
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             scales: {
                 x: {
                     title: { display: true, text: 'Days (t)', font: {weight: 'bold'} }

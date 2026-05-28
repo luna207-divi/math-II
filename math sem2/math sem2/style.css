@@ -60,9 +60,25 @@ header h1 {
     font-size: 1.1rem;
 }
 
-main {
+main, .main-layout {
     display: flex;
-    gap: 30px;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+.dashboard-top {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+    width: 100%;
+}
+
+.dashboard-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
 }
 
 /* Reusable Panel Style */
@@ -88,7 +104,34 @@ main {
 /* Sidebar Inputs */
 .sidebar {
     flex: 0 0 350px;
-    height: fit-content;
+    height: auto;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Charts Containers */
+.charts-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    min-width: 0;
+}
+
+.chart-panel {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0 !important;
+    min-width: 0;
+}
+
+.chart-wrapper {
+    position: relative;
+    flex: 1;
+    min-height: 300px;
+    width: 100%;
 }
 
 .input-group {
@@ -186,18 +229,6 @@ button#run-btn:hover {
 }
 
 /* Charts */
-.charts-wrapper {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 25px;
-}
-
-.charts-wrapper .chart-container {
-    flex: 1;
-    margin-bottom: 0;
-    min-width: 0; /* Prevent flex blowout */
-}
-
 .chart-subtitle {
     color: var(--text-muted);
     margin-bottom: 15px;
@@ -285,25 +316,29 @@ button#run-btn:hover {
     font-weight: 500;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-    main {
+/* Responsive updates */
+@media (max-width: 1200px) {
+    .dashboard-top {
         flex-direction: column;
+        align-items: stretch;
     }
     .sidebar {
         flex: none;
         width: 100%;
     }
+}
+
+@media (max-width: 768px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+    .chart-wrapper {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 1024px) {
     .interp-content {
         flex-direction: column;
-    }
-    .charts-wrapper {
-        flex-direction: column;
-    }
-    .charts-wrapper .chart-container {
-        margin-bottom: 25px; /* restore margin when stacked */
-    }
-    .charts-wrapper {
-        margin-bottom: 0;
     }
 }

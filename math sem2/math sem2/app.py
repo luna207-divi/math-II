@@ -120,48 +120,55 @@ df_results = pd.DataFrame({
 
 # --- UI DISPLAY ---
 
+# --- UI DISPLAY ---
+
+chart_col1, chart_col2 = st.columns(2)
+
+# Chart 1: Epidemic Growth Curve
+with chart_col1:
+    st.subheader("📈 1. Epidemic Growth Curve")
+    # Plot Exact vs Euler
+    fig1, ax1 = plt.subplots(figsize=(6, 4))
+    fig1.patch.set_alpha(0) # Transparent background
+    ax1.set_facecolor('rgba(255, 255, 255, 0.5)')
+    ax1.plot(t_smooth, P_smooth_exact, label='Analytical Solution $P(t) = P_0e^{kt}$', color='#2980b9', linewidth=2)
+    ax1.plot(t_euler, P_euler, label="Euler's Approx", color='#c0392b', linestyle='--', marker='o', markersize=4)
+    ax1.set_xlabel("Days (t)", fontweight='bold')
+    ax1.set_ylabel("Infected Population", fontweight='bold')
+    ax1.set_title("Exact Solution vs Euler Approximation", fontweight='bold')
+    ax1.legend()
+    ax1.grid(True, linestyle=':', alpha=0.7)
+    st.pyplot(fig1, use_container_width=True)
+
+# Chart 2: Interpolated Curve
+with chart_col2:
+    st.subheader("📊 2. Data Interpolation (Lagrange)")
+    # Plot Interpolation
+    fig2, ax2 = plt.subplots(figsize=(6, 4))
+    fig2.patch.set_alpha(0)
+    ax2.set_facecolor('rgba(255, 255, 255, 0.5)')
+    ax2.plot(t_euler, P_exact_at_euler, label="Actual Data", color='gray', linestyle='-.', alpha=0.6)
+    ax2.scatter(t_sample, P_sample, color='black', zorder=5, label="Known Nodes")
+    ax2.plot(t_euler, P_interp, label="Lagrange Estimate", color='#8e44ad', linestyle='--')
+    ax2.set_xlabel("Days (t)", fontweight='bold')
+    ax2.set_ylabel("Infected Population", fontweight='bold')
+    ax2.set_title("Interpolating Missing Data", fontweight='bold')
+    ax2.legend()
+    ax2.grid(True, linestyle=':', alpha=0.7)
+    
+    # Limit Y axis to prevent extreme blowout due to Runge's phenomenon at boundaries
+    max_y = max(P_exact_at_euler) * 1.2
+    ax2.set_ylim(min(0, min(P_interp)), max_y)
+    st.pyplot(fig2, use_container_width=True)
+
+st.markdown("---")
+
+# Metrics Section
 col1, col2, col3 = st.columns(3)
 col1.metric("Total Days Simulated", t_max)
 col2.metric("Final Projected Cases (Exact)", f"{int(P_exact_at_euler[-1]):,}")
 col3.metric("Max Percentage Error", f"{np.max(percentage_error):.2f}%")
 
 st.markdown("---")
-st.subheader("📈 1. Epidemic Growth Curve (Exact vs Numerical)")
-
-# Plot Exact vs Euler
-fig1, ax1 = plt.subplots(figsize=(10, 5))
-fig1.patch.set_alpha(0) # Transparent background
-ax1.set_facecolor('rgba(255, 255, 255, 0.5)')
-ax1.plot(t_smooth, P_smooth_exact, label='Analytical Solution $P(t) = P_0e^{kt}$', color='#2980b9', linewidth=2)
-ax1.plot(t_euler, P_euler, label="Euler's Method Approximation", color='#c0392b', linestyle='--', marker='o', markersize=4)
-ax1.set_xlabel("Days (t)", fontweight='bold')
-ax1.set_ylabel("Infected Population", fontweight='bold')
-ax1.set_title("Differential Equation Solution: dP/dt = kP", fontweight='bold')
-ax1.legend()
-ax1.grid(True, linestyle=':', alpha=0.7)
-st.pyplot(fig1)
-
-st.markdown("---")
-st.subheader("🔢 2. Numerical Method & Error Analysis Table")
+st.subheader("🔢 3. Numerical Method & Error Analysis Table")
 st.dataframe(df_results, use_container_width=True)
-
-st.markdown("---")
-st.subheader("📊 3. Data Interpolation (Lagrange Method)")
-st.markdown("Simulating missing data recovery using known sample points.")
-
-fig2, ax2 = plt.subplots(figsize=(10, 5))
-fig2.patch.set_alpha(0)
-ax2.set_facecolor('rgba(255, 255, 255, 0.5)')
-ax2.plot(t_euler, P_exact_at_euler, label="Actual Data", color='gray', linestyle='-.', alpha=0.6)
-ax2.scatter(t_sample, P_sample, color='black', zorder=5, label="Sampled Known Points (Nodes)")
-ax2.plot(t_euler, P_interp, label="Lagrange Interpolated Curve", color='#8e44ad', linestyle='--')
-ax2.set_xlabel("Days (t)", fontweight='bold')
-ax2.set_ylabel("Infected Population", fontweight='bold')
-ax2.set_title("Interpolating Missing Data", fontweight='bold')
-ax2.legend()
-ax2.grid(True, linestyle=':', alpha=0.7)
-
-# Limit Y axis to prevent extreme blowout due to Runge's phenomenon at boundaries
-max_y = max(P_exact_at_euler) * 1.2
-ax2.set_ylim(min(0, min(P_interp)), max_y)
-st.pyplot(fig2)
