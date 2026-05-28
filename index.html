@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epidemic Spread Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Load MathJax for beautiful math rendering -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    
+    <div class="container">
+        <header>
+            <h1>🦠 Epidemic Spread Predictor</h1>
+            <p class="subtitle">Using Applied Mathematics-II Concepts</p>
+        </header>
+        
+        <main class="main-layout">
+            <!-- Top Dashboard: Parameters & Charts Side-by-Side -->
+            <div class="dashboard-top">
+                <!-- Inputs Sidebar -->
+                <aside class="sidebar section-panel">
+                    <h2>⚙️ Simulation Parameters</h2>
+                    
+                    <div class="input-group">
+                        <label for="p0">Initial Infected Population (P₀)</label>
+                        <input type="number" id="p0" value="100" min="1" step="10">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="k">Growth Rate Constant (k)</label>
+                        <div class="slider-container">
+                            <input type="range" id="k" value="0.20" min="0.01" max="0.50" step="0.01">
+                            <span id="k-val">0.20</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="t">Number of Days (t)</label>
+                        <div class="slider-container">
+                            <input type="range" id="t" value="10" min="5" max="50" step="1">
+                            <span id="t-val">10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="h">Step Size for Numerical Method (h)</label>
+                        <div class="slider-container">
+                            <input type="range" id="h" value="1.0" min="0.1" max="5.0" step="0.1">
+                            <span id="h-val">1.0</span>
+                        </div>
+                    </div>
+                    
+                    <button id="run-btn">Run Simulation</button>
+                </aside>
+                
+                <!-- Both Charts Side-by-Side -->
+                <div class="charts-container">
+                    <!-- Chart 1: Exact vs Numerical -->
+                    <div class="chart-panel section-panel">
+                        <h2>📈 1. Epidemic Growth Curve</h2>
+                        <p class="chart-subtitle">Comparing exact analytical solution with Euler's numerical approximation.</p>
+                        <div class="chart-wrapper">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Error Analysis Graph -->
+                    <div class="chart-panel section-panel">
+                        <h2>📉 2. Error Analysis Graph</h2>
+                        <p class="chart-subtitle">Percentage Error of Numerical Method vs Time.</p>
+                        <div class="chart-wrapper">
+                            <canvas id="errorChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Details Content -->
+            <div class="dashboard-bottom">
+                <!-- Educational Theory Cards -->
+                <div class="theory-grid">
+                    <div class="theory-card">
+                        <h3>Differential Equations</h3>
+                        <p>Models the rate of spread. Equation used: \(\frac{dP}{dt} = kP\).</p>
+                    </div>
+                    <div class="theory-card">
+                        <h3>Euler's Method</h3>
+                        <p>Numerical approximation to solve DEs step-by-step: \(y_{n+1} = y_n + h \cdot f(t_n, y_n)\).</p>
+                    </div>
+                    <div class="theory-card">
+                        <h3>Interpolation</h3>
+                        <p>Uses known data points to estimate missing epidemic data using Lagrange Polynomials.</p>
+                    </div>
+                    <div class="theory-card">
+                        <h3>Error Analysis</h3>
+                        <p>Calculates deviation between exact analytical solution and numerical approximations.</p>
+                    </div>
+                </div>
+
+                <!-- Syllabus Mapping -->
+                <div class="section-panel">
+                    <h2>📚 Module Connection (Applied Mathematics-II)</h2>
+                    <table class="data-table syllabus-table">
+                        <thead>
+                            <tr>
+                                <th>Syllabus Topic</th>
+                                <th>Application in Project</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Differential Equations</td>
+                                <td>Defining the epidemic growth model \(P(t) = P_0 e^{kt}\)</td>
+                            </tr>
+                            <tr>
+                                <td>Numerical Methods</td>
+                                <td>Calculating step-by-step population using Euler's Method</td>
+                            </tr>
+                            <tr>
+                                <td>Interpolation</td>
+                                <td>Estimating missing cases from known daily datasets</td>
+                            </tr>
+                            <tr>
+                                <td>Error Analysis</td>
+                                <td>Evaluating accuracy using Absolute and Percentage Error formulas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Main Data Table -->
+                <div class="section-panel">
+                    <h2>📊 3. Actual vs Predicted Data Table</h2>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Day (t)</th>
+                                    <th>Actual Epidemic Data (Simulated)</th>
+                                    <th>Exact Solution P(t)</th>
+                                    <th>Euler's Approx y(t)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows generated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Step-by-Step Euler Table -->
+                <div class="section-panel">
+                    <h2>🔢 4. Step-by-Step Euler Method Calculations</h2>
+                    <p class="chart-subtitle">Demonstrating numerical approximation iteration: \(y_{n+1} = y_n + h \cdot k \cdot y_n\)</p>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="eulerTable">
+                            <thead>
+                                <tr>
+                                    <th>Step (n)</th>
+                                    <th>Current Value (y_n)</th>
+                                    <th>Formula Substitution</th>
+                                    <th>Next Value (y_{n+1})</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows generated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Interpolation Section -->
+                <div class="section-panel interp-section">
+                    <h2>🔍 5. Interpolation-Based Missing Data Prediction</h2>
+                    <p class="chart-subtitle">Using Lagrange Interpolation to estimate missing values.</p>
+                    <div class="interp-content">
+                        <div class="interp-math">
+                            <p><strong>Formula Used:</strong></p>
+                            <div class="formula-box">
+                                \( P(t) = \sum_{i=0}^{n} y_i \prod_{j \neq i} \frac{t - t_j}{t_i - t_j} \)
+                            </div>
+                        </div>
+                        <div class="interp-data">
+                            <table class="data-table" id="interpTable">
+                                <thead>
+                                    <tr>
+                                        <th>Day (t)</th>
+                                        <th>Known Cases (Nodes)</th>
+                                        <th>Interpolated Estimate</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Rows generated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Automated Observations -->
+                <div class="section-panel observation-panel">
+                    <h2>📝 6. Automated Observations</h2>
+                    <ul id="observation-list">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
